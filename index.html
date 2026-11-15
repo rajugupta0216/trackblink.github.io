@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>TrackBlink – Real-Time Train Intelligence</title>
+  <meta name="description" content="Track your train live, get smart boarding station alerts, check PNR status instantly, and order hygienic onboard food — all in one app. Never miss your stop again."/>
+  <meta property="og:title" content="TrackBlink – Real-Time Train Intelligence"/>
+  <meta property="og:description" content="Live train tracking, boarding alerts, instant PNR status and onboard food ordering — built for Indian Railways travellers."/>
+  <meta property="og:type" content="website"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="TrackBlink – Real-Time Train Intelligence"/>
+  <meta name="twitter:description" content="Live train tracking, boarding alerts, instant PNR status and onboard food ordering — built for Indian Railways travellers."/>
   <link rel="icon" type="image/png" href="images/icons/favicon.ico"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather+Sans:wght@700;800&display=swap" rel="stylesheet"/>
   <style>
@@ -99,6 +106,28 @@
       transition: transform .2s, box-shadow .2s !important;
     }
     .nav-download:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,168,80,.38); color: #fff !important; }
+
+    /* Mobile hamburger toggle (hidden on desktop) */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px; height: 40px;
+      background: none; border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 100%; height: 2.5px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform .25s, opacity .25s;
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
     /* ── HERO ── */
     .hero {
@@ -257,25 +286,25 @@
     }
 
     @keyframes trainRun {
-      0%   { left: -260px; }
-      100% { left: calc(100% + 20px); }
+      0%   { left: calc(100% + 20px); }
+      100% { left: -260px; }
     }
 
-    /* Smoke puffs */
-    .smoke {
+    /* Pantograph spark (electric traction, replaces steam smoke) */
+    .spark {
       position: absolute;
       border-radius: 50%;
-      background: rgba(180,220,180,0.55);
-      animation: smokeDrift 1.4s ease-out infinite;
+      background: rgba(255,214,0,0.75);
+      animation: sparkFlicker 1.1s ease-out infinite;
       pointer-events: none;
     }
-    .smoke-1 { width: 14px; height: 14px; top: 0px;  left: 24px; animation-delay: 0s; }
-    .smoke-2 { width: 10px; height: 10px; top: -4px; left: 30px; animation-delay: .35s; }
-    .smoke-3 { width: 8px;  height: 8px;  top: -2px; left: 18px; animation-delay: .7s; }
+    .spark-1 { width: 5px; height: 5px; top: -3px; left: 118px; animation-delay: 0s; }
+    .spark-2 { width: 4px; height: 4px; top: -2px; left: 122px; animation-delay: .4s; }
 
-    @keyframes smokeDrift {
-      0%   { transform: translateY(0) scale(1);   opacity: .7; }
-      100% { transform: translateY(-30px) scale(2.2); opacity: 0; }
+    @keyframes sparkFlicker {
+      0%   { transform: scale(1);   opacity: .9; }
+      60%  { transform: scale(1.6); opacity: .4; }
+      100% { transform: scale(0.4); opacity: 0; }
     }
 
     /* Wheel spin */
@@ -701,7 +730,30 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
       nav { padding: 16px 24px; }
-      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        position: fixed;
+        top: 68px; left: 0; right: 0;
+        background: rgba(255,255,255,0.98);
+        backdrop-filter: blur(18px);
+        padding: 24px;
+        border-bottom: 1.5px solid rgba(0,168,80,0.12);
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform .3s ease, opacity .3s ease;
+      }
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .nav-links li { width: 100%; }
+      .nav-links .nav-cta, .nav-links .nav-download { display: inline-block; }
       .services, .how, .pnr-section, .food-section, .contact { padding: 70px 24px; }
       .food-grid { grid-template-columns: 1fr; }
       .food-hero-card { grid-column: auto; grid-row: auto; }
@@ -746,14 +798,18 @@
       <span class="logo-text">Track<span>Blink</span></span>
     </a>
 
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="#services">Services</a></li>
       <li><a href="#how">How it Works</a></li>
       <li><a href="#food">Food</a></li>
       <li><a href="#pnr">PNR</a></li>
       <li><a href="#contact" class="nav-cta">Contact Us</a></li>
-      <li><a href="#" class="nav-download">⬇ Download App</a></li>
+      <li><a href="#" class="nav-download" id="downloadAppBtn">⬇ Download App</a></li>
     </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
   <!-- HERO -->
@@ -822,122 +878,95 @@
         </g>
       </svg>
 
-      <!-- TRAIN: SVG locomotive + 2 carriages -->
+      <!-- TRAIN: Namo Bharat (RRTS) style electric train set — aerodynamic nose leads, matching tail car at rear -->
       <div class="train-wrapper">
-        <!-- Smoke puffs from chimney -->
-        <div class="smoke smoke-1"></div>
-        <div class="smoke smoke-2"></div>
-        <div class="smoke smoke-3"></div>
+        <!-- Pantograph spark (electric traction) -->
+        <div class="spark spark-1"></div>
+        <div class="spark spark-2"></div>
 
         <svg viewBox="0 0 240 68" fill="none" xmlns="http://www.w3.org/2000/svg" width="240" height="68">
           <defs>
-            <linearGradient id="engBody" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="nbBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#E4E9EE"/>
+            </linearGradient>
+            <linearGradient id="nbBand" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#FF8C2A"/>
               <stop offset="100%" stop-color="#FF6B00"/>
             </linearGradient>
-            <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#00C860"/>
-              <stop offset="100%" stop-color="#00A850"/>
-            </linearGradient>
-            <linearGradient id="carBody2" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2ED878"/>
-              <stop offset="100%" stop-color="#00B858"/>
-            </linearGradient>
           </defs>
 
-          <!-- ═══ CARRIAGE 2 (rear) ═══ -->
-          <rect x="160" y="14" width="76" height="34" rx="5" fill="url(#carBody2)"/>
-          <!-- White stripe -->
-          <rect x="160" y="30" width="76" height="5" fill="rgba(255,255,255,0.25)"/>
+          <!-- ═══ TAIL CAR (rear, mirrored nose) ═══ -->
+          <rect x="164" y="12" width="52" height="34" fill="url(#nbBody)"/>
+          <path d="M216 12 C230 12 239 19 239.5 29 C239 39 230 46 216 46 Z" fill="url(#nbBody)"/>
+          <!-- Orange livery band -->
+          <rect x="164" y="27" width="52" height="7" fill="url(#nbBand)"/>
+          <path d="M216 27 C226 27 233 27.5 236 29 C233 30.5 226 34 216 34 Z" fill="url(#nbBand)"/>
+          <!-- Roofline -->
+          <rect x="164" y="11" width="52" height="2.5" rx="1.2" fill="#C7CFD8"/>
           <!-- Windows -->
-          <rect x="168" y="18" width="14" height="10" rx="2" fill="rgba(255,255,255,0.80)"/>
-          <rect x="188" y="18" width="14" height="10" rx="2" fill="rgba(255,255,255,0.80)"/>
-          <rect x="208" y="18" width="14" height="10" rx="2" fill="rgba(255,255,255,0.80)"/>
-          <!-- Undercarriage -->
-          <rect x="162" y="46" width="72" height="6" rx="2" fill="rgba(0,0,0,0.2)"/>
+          <rect x="170" y="16" width="14" height="9" rx="2" fill="#33445A"/>
+          <rect x="190" y="16" width="14" height="9" rx="2" fill="#33445A"/>
+          <!-- Rear cab windshield -->
+          <path d="M219 16 C227 16.5 232 20 233.5 25 L219 25 Z" fill="#33445A"/>
+          <!-- Tail light -->
+          <circle cx="238" cy="29" r="2.6" fill="#FF3B30"/>
+          <!-- Skirt -->
+          <rect x="166" y="44" width="70" height="9" rx="4" fill="#3A414B"/>
           <!-- Wheels -->
-          <circle cx="180" cy="56" r="9" fill="#132210" class="wheel-spin"/>
-          <circle cx="180" cy="56" r="5" fill="#00A850"/>
-          <circle cx="180" cy="56" r="2" fill="#fff"/>
-          <line x1="180" y1="47" x2="180" y2="65" stroke="#fff" stroke-width="1.2" class="wheel-spin" style="transform-origin:180px 56px"/>
-          <line x1="171" y1="56" x2="189" y2="56" stroke="#fff" stroke-width="1.2" class="wheel-spin" style="transform-origin:180px 56px"/>
-          <circle cx="220" cy="56" r="9" fill="#132210" class="wheel-spin"/>
-          <circle cx="220" cy="56" r="5" fill="#00A850"/>
-          <circle cx="220" cy="56" r="2" fill="#fff"/>
-          <line x1="220" y1="47" x2="220" y2="65" stroke="#fff" stroke-width="1.2" class="wheel-spin" style="transform-origin:220px 56px"/>
-          <line x1="211" y1="56" x2="229" y2="56" stroke="#fff" stroke-width="1.2" class="wheel-spin" style="transform-origin:220px 56px"/>
+          <circle cx="180" cy="57" r="6.5" fill="#20242B" class="wheel-spin"/>
+          <circle cx="180" cy="57" r="2.4" fill="#AEB6BF"/>
+          <circle cx="212" cy="57" r="6.5" fill="#20242B" class="wheel-spin"/>
+          <circle cx="212" cy="57" r="2.4" fill="#AEB6BF"/>
           <!-- Coupler -->
-          <rect x="234" y="30" width="6" height="6" rx="1" fill="#132210"/>
+          <rect x="160" y="27" width="4" height="6" rx="1" fill="#20242B"/>
 
-          <!-- ═══ CARRIAGE 1 (front) ═══ -->
-          <rect x="82" y="12" width="80" height="36" rx="5" fill="url(#carBody)"/>
-          <!-- White stripe -->
-          <rect x="82" y="29" width="80" height="5" fill="rgba(255,255,255,0.25)"/>
+          <!-- ═══ MIDDLE CAR ═══ -->
+          <rect x="84" y="12" width="76" height="34" rx="3" fill="url(#nbBody)"/>
+          <rect x="84" y="27" width="76" height="7" fill="url(#nbBand)"/>
+          <rect x="84" y="11" width="76" height="2.5" rx="1.2" fill="#C7CFD8"/>
           <!-- Windows -->
-          <rect x="90"  y="16" width="14" height="11" rx="2" fill="rgba(255,255,255,0.85)"/>
-          <rect x="110" y="16" width="14" height="11" rx="2" fill="rgba(255,255,255,0.85)"/>
-          <rect x="130" y="16" width="14" height="11" rx="2" fill="rgba(255,255,255,0.85)"/>
-          <!-- Undercarriage -->
-          <rect x="84" y="46" width="76" height="6" rx="2" fill="rgba(0,0,0,0.2)"/>
+          <rect x="92"  y="16" width="14" height="9" rx="2" fill="#33445A"/>
+          <rect x="112" y="16" width="14" height="9" rx="2" fill="#33445A"/>
+          <rect x="132" y="16" width="14" height="9" rx="2" fill="#33445A"/>
+          <!-- Pantograph -->
+          <line x1="120" y1="11" x2="120" y2="2" stroke="#3A414B" stroke-width="1.4"/>
+          <path d="M112 2 L128 2 L122 6 L118 6 Z" fill="#3A414B"/>
+          <!-- Skirt -->
+          <rect x="86" y="44" width="72" height="9" rx="4" fill="#3A414B"/>
           <!-- Wheels -->
-          <circle cx="102" cy="56" r="9" fill="#132210" class="wheel-spin"/>
-          <circle cx="102" cy="56" r="5" fill="#00A850"/>
-          <circle cx="102" cy="56" r="2" fill="#fff"/>
-          <line x1="102" y1="47" x2="102" y2="65" stroke="#fff" stroke-width="1.2" class="wheel-spin" style="transform-origin:102px 56px"/>
-          <line x1="93" y1="56" x2="111" y2="56" stroke="#fff" stroke-width="1.2" class="wheel-spin" style="transform-origin:102px 56px"/>
-          <circle cx="146" cy="56" r="9" fill="#132210" class="wheel-spin"/>
-          <circle cx="146" cy="56" r="5" fill="#00A850"/>
-          <circle cx="146" cy="56" r="2" fill="#fff"/>
-          <line x1="146" y1="47" x2="146" y2="65" stroke="#fff" stroke-width="1.2" class="wheel-spin" style="transform-origin:146px 56px"/>
-          <line x1="137" y1="56" x2="155" y2="56" stroke="#fff" stroke-width="1.2" class="wheel-spin" style="transform-origin:146px 56px"/>
-          <!-- Coupler right -->
-          <rect x="158" y="29" width="6" height="6" rx="1" fill="#132210"/>
+          <circle cx="100" cy="57" r="6.5" fill="#20242B" class="wheel-spin"/>
+          <circle cx="100" cy="57" r="2.4" fill="#AEB6BF"/>
+          <circle cx="144" cy="57" r="6.5" fill="#20242B" class="wheel-spin"/>
+          <circle cx="144" cy="57" r="2.4" fill="#AEB6BF"/>
+          <!-- Couplers -->
+          <rect x="80" y="27" width="4" height="6" rx="1" fill="#20242B"/>
+          <rect x="160" y="27" width="4" height="6" rx="1" fill="#20242B"/>
 
-          <!-- ═══ LOCOMOTIVE ═══ -->
-          <!-- Cab roof arch -->
-          <path d="M4 14 Q4 4 14 4 L68 4 Q76 4 78 12 L80 14 Z" fill="#CC4400"/>
-          <!-- Main body -->
-          <rect x="2" y="14" width="80" height="34" rx="4" fill="url(#engBody)"/>
-          <!-- White speed stripe -->
-          <rect x="2" y="30" width="80" height="5" fill="rgba(255,255,255,0.3)"/>
-          <!-- Cab window (front) -->
-          <rect x="10" y="17" width="18" height="12" rx="3" fill="rgba(200,240,255,0.95)" stroke="#fff" stroke-width="1"/>
-          <!-- Headlight -->
-          <circle cx="6" cy="35" r="4" fill="#FFD600" opacity="0.95"/>
-          <circle cx="6" cy="35" r="2.2" fill="#fff"/>
+          <!-- ═══ NOSE CAR (front, leads the way) ═══ -->
+          <path d="M24 12 C10 12.5 1 19 0.5 29 C1 39 10 45.5 24 46 Z" fill="url(#nbBody)"/>
+          <rect x="18" y="12" width="62" height="34" fill="url(#nbBody)"/>
+          <!-- Orange livery band -->
+          <path d="M24 27 C14 27 7 27.5 4 29 C7 30.5 14 34 24 34 Z" fill="url(#nbBand)"/>
+          <rect x="18" y="27" width="62" height="7" fill="url(#nbBand)"/>
+          <!-- Roofline -->
+          <rect x="18" y="11" width="62" height="2.5" rx="1.2" fill="#C7CFD8"/>
+          <!-- Front cab windshield (wraparound) -->
+          <path d="M7 16 C13.5 16.5 18 20 19.5 25 L34 25 L34 16 Z" fill="#33445A"/>
           <!-- Side windows -->
-          <rect x="34" y="17" width="12" height="10" rx="2" fill="rgba(255,255,255,0.80)"/>
-          <rect x="52" y="17" width="12" height="10" rx="2" fill="rgba(255,255,255,0.80)"/>
-          <!-- Chimney -->
-          <rect x="58" y="0" width="10" height="10" rx="3" fill="#CC4400"/>
-          <rect x="55" y="0" width="16" height="4" rx="2" fill="#CC4400"/>
-          <!-- Undercarriage -->
-          <rect x="4" y="46" width="76" height="6" rx="2" fill="rgba(0,0,0,0.25)"/>
-          <!-- Cowcatcher (front wedge) -->
-          <polygon points="2,48 2,58 -8,62" fill="#CC4400"/>
-          <!-- Locomotive wheels (3 big drive wheels) -->
-          <circle cx="22" cy="56" r="10" fill="#132210" class="wheel-spin"/>
-          <circle cx="22" cy="56" r="6"  fill="#FF6B00"/>
-          <circle cx="22" cy="56" r="2.5" fill="#fff"/>
-          <line x1="22" y1="46" x2="22" y2="66" stroke="#fff" stroke-width="1.5" class="wheel-spin" style="transform-origin:22px 56px"/>
-          <line x1="12" y1="56" x2="32" y2="56" stroke="#fff" stroke-width="1.5" class="wheel-spin" style="transform-origin:22px 56px"/>
-
-          <circle cx="50" cy="56" r="10" fill="#132210" class="wheel-spin"/>
-          <circle cx="50" cy="56" r="6"  fill="#FF6B00"/>
-          <circle cx="50" cy="56" r="2.5" fill="#fff"/>
-          <line x1="50" y1="46" x2="50" y2="66" stroke="#fff" stroke-width="1.5" class="wheel-spin" style="transform-origin:50px 56px"/>
-          <line x1="40" y1="56" x2="60" y2="56" stroke="#fff" stroke-width="1.5" class="wheel-spin" style="transform-origin:50px 56px"/>
-
-          <circle cx="72" cy="58" r="7"  fill="#132210" class="wheel-spin"/>
-          <circle cx="72" cy="58" r="4"  fill="#FF6B00"/>
-          <circle cx="72" cy="58" r="2"  fill="#fff"/>
-          <line x1="72" y1="51" x2="72" y2="65" stroke="#fff" stroke-width="1.2" class="wheel-spin" style="transform-origin:72px 58px"/>
-          <line x1="65" y1="58" x2="79" y2="58" stroke="#fff" stroke-width="1.2" class="wheel-spin" style="transform-origin:72px 58px"/>
-
-          <!-- Connecting rod (piston-like) -->
-          <rect x="22" y="54" width="30" height="3" rx="1.5" fill="rgba(255,255,255,0.5)"/>
-          <!-- Coupler rear -->
-          <rect x="78" y="29" width="6" height="6" rx="1" fill="#132210"/>
+          <rect x="50" y="16" width="14" height="9" rx="2" fill="#33445A"/>
+          <!-- Headlight -->
+          <circle cx="2" cy="29" r="2.8" fill="#FFD600"/>
+          <circle cx="2" cy="29" r="1.2" fill="#fff"/>
+          <!-- Skirt -->
+          <rect x="10" y="44" width="70" height="9" rx="4" fill="#3A414B"/>
+          <!-- Wheels -->
+          <circle cx="28" cy="57" r="6.5" fill="#20242B" class="wheel-spin"/>
+          <circle cx="28" cy="57" r="2.4" fill="#AEB6BF"/>
+          <circle cx="64" cy="57" r="6.5" fill="#20242B" class="wheel-spin"/>
+          <circle cx="64" cy="57" r="2.4" fill="#AEB6BF"/>
+          <!-- Coupler -->
+          <rect x="80" y="27" width="4" height="6" rx="1" fill="#20242B"/>
         </svg>
       </div>
 
@@ -1029,6 +1058,7 @@
         <input class="pnr-input" type="text" placeholder="Enter 10-digit PNR number" maxlength="10"/>
         <input class="pnr-input" type="text" placeholder="Your Name (Optional)"/>
         <button class="pnr-btn">✅ Check PNR Status Now</button>
+        <p style="font-size:.75rem; color:var(--muted); text-align:center; margin-top:2px;">🔒 We only use your PNR to fetch booking status — it's never stored or shared.</p>
       </div>
     </div>
   </section>
@@ -1136,7 +1166,7 @@
       <span style="font-family:'Merriweather Sans',sans-serif;font-weight:800;font-size:.95rem;color:#fff;">TrackBlink</span>
     </div>
 
-    <p>© 2025 TrackBlink. All rights reserved. Built for Indian Railways travellers.</p>
+    <p>© <span id="footerYear">2025</span> TrackBlink. All rights reserved. Built for Indian Railways travellers.</p>
 
     <div class="footer-links">
       <a href="#">Privacy Policy</a>
@@ -1151,7 +1181,33 @@
     const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
     const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
     const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    // EmailJS credentials haven't been set up yet — until they are, the form
+    // falls back to opening the visitor's email client (mailto) instead of
+    // silently failing, so the contact form always works for the user.
+    const EMAILJS_CONFIGURED = ![EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID]
+      .some(v => v.startsWith('YOUR_'));
+    if (EMAILJS_CONFIGURED) {
+      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    }
+
+    // Dynamic footer year
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    // Mobile hamburger nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinksEl = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinksEl.classList.toggle('open');
+      navToggle.classList.toggle('open', isOpen);
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinksEl.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinksEl.classList.remove('open');
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
 
     function showToast(message, type) {
       const existing = document.getElementById('tb-toast');
@@ -1176,6 +1232,13 @@
       }, 4500);
     }
 
+    // "Download App" isn't live on any app store yet — rather than a dead
+    // link that silently does nothing, tell the visitor honestly.
+    document.getElementById('downloadAppBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      showToast('📱 The app is launching soon on Play Store & App Store — stay tuned!', 'success');
+    });
+
     const form = document.querySelector('.contact-form');
     const submitBtn = form.querySelector('.form-submit');
     const nameInput    = document.getElementById('tb-name');
@@ -1192,6 +1255,17 @@
 
       if (!name || !email || !message) { showToast('⚠️ Please fill in all required fields.', 'error'); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('⚠️ Please enter a valid email address.', 'error'); return; }
+
+      if (!EMAILJS_CONFIGURED) {
+        // Graceful fallback: open the visitor's email client with everything
+        // pre-filled, instead of attempting a call that is guaranteed to fail.
+        const mailBody = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+        const mailSubject = encodeURIComponent(subject || 'New Message from TrackBlink Website');
+        window.location.href = `mailto:work@trackblink.com?subject=${mailSubject}&body=${mailBody}`;
+        showToast('📧 Opening your email app to send this to us...', 'success');
+        form.reset();
+        return;
+      }
 
       submitBtn.disabled = true;
       submitBtn.textContent = '⏳ Sending...';
